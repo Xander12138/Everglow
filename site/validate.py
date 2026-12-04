@@ -120,7 +120,7 @@ for directory, production in [('dist',False),('release-candidate',True)]:
     reports.append({'directory':directory,'html_pages':len(pages),'internal_links_verified':True,'metadata_verified':True,'asset_files':file_count,'largest_file_bytes':max_size})
 legal_reports=[]
 source_catalog=json.loads((ROOT/'locales/source.json').read_text())
-for key,blob in [('privacy','47b4b9736645adb5045a59f50aacd102e4a46dd4'),('terms','acb905be5098ddae54bdff020a111fca7ee6bb58')]:
+for key,blob in [('privacy','e3fb4c99b103207e7b4e6a734593101400d1cee0'),('terms','acb905be5098ddae54bdff020a111fca7ee6bb58')]:
     raw=(ROOT/'sources'/('github-'+key+'.html')).read_bytes()
     check(hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==blob,key+' source changed from inspected GitHub blob')
     original=raw.decode()
@@ -138,7 +138,7 @@ for key,blob in [('privacy','47b4b9736645adb5045a59f50aacd102e4a46dd4'),('terms'
             for reference,translation in zip(source_catalog['legal'][key],expected):
                 rp=Page();rp.feed(reference);tp=Page();tp.feed(translation)
                 check(rp.refs==tp.refs,locale+'/'+key+' changed legal external link')
-            date='18' if key=='privacy' else '27'
+            date='4' if key=='privacy' else '27'
             check('2026' in expected[1] and date in expected[1],locale+'/'+key+' legal date')
         legal_reports.append({'locale':locale,'document':key,'github_blob_sha':blob,'all_legal_clauses_rendered':True,'original_wording_parity':locale in ('en','zh'),'translation_substance_independently_reviewed':False})
 for locale in ('zh','ja','fr','es'):
